@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Archive</title>
+  <meta name="description" content="폴더로 정리한 디자인 레퍼런스 사이트 아카이브">
+  <meta property="og:title" content="Design Archive">
+  <meta property="og:description" content="폴더로 정리한 디자인 레퍼런스 사이트 아카이브">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-mode="view">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="폴더 목록 열기" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="./" id="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span id="brandTitle">Design Archive</span>
+    </a>
+
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="검색  예) 필터 사이트, 폰트, coolors" autocomplete="off" aria-label="사이트 검색">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn primary edit-only" id="addBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>사이트 추가</span>
+      </button>
+      <button class="icon-btn edit-only" id="moreBtn" aria-label="도구 메뉴" aria-haspopup="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+      </button>
+      <button class="btn ghost owner-only" id="modeBtn">편집</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="폴더">
+      <div class="side-head">
+        <span>폴더</span>
+        <button class="icon-btn small edit-only" id="newFolderBtn" aria-label="새 폴더">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <nav class="tree" id="tree" role="tree" aria-label="폴더 목록"></nav>
+
+      <div class="side-head"><span>카테고리</span></div>
+      <div class="cat-list" id="catList"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main" id="main" tabindex="-1">
+      <section class="hero" id="hero" hidden>
+        <h1 id="heroTitle"></h1>
+        <p id="heroIntro"></p>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <div class="toolbar">
+        <nav class="crumbs" id="crumbs" aria-label="현재 위치"></nav>
+        <div class="toolbar-right">
+          <label class="scope" id="scopeWrap" hidden>
+            <input type="checkbox" id="scopeChk"> 이 폴더에서만
+          </label>
+          <select id="sortSel" aria-label="정렬">
+            <option value="new">최근 추가순</option>
+            <option value="old">오래된순</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips-row" id="chipsRow"></div>
+
+      <section class="folder-grid" id="folderGrid" aria-label="하위 폴더"></section>
+      <section class="site-grid" id="siteGrid" aria-label="사이트"></section>
+      <div class="empty" id="empty" hidden></div>
+    </main>
+  </div>
+
+  <!-- 사이트 추가/편집 -->
+  <dialog id="siteDialog" class="dlg wide">
+    <form method="dialog" id="siteForm" novalidate>
+      <header class="dlg-head">
+        <h2 id="siteDlgTitle">사이트 추가</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="dlg-body">
+        <label class="field">
+          <span>URL <b class="req">*</b></span>
+          <input id="sUrl" type="url" inputmode="url" placeholder="https://" autocomplete="off" required>
+        </label>
+        <div class="dupe-box" id="sDupe" aria-live="polite"></div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>이름 <b class="req">*</b></span>
+            <input id="sTitle" type="text" maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>폴더</span>
+            <select id="sFolder"></select>
+          </label>
+        </div>
+        <label class="field">
+          <span>한 줄 설명 <small>분류에 쓰여요</small></span>
+          <input id="sDesc" type="text" maxlength="160" placeholder="예) SVG 노이즈로 질감 있는 그라디언트를 만드는 사이트">
+        </label>
+        <div class="field">
+          <span>카테고리 <small>· 표시가 있는 건 자동 추천이에요. 눌러서 바꿀 수 있어요</small></span>
+          <div class="cat-picker" id="sCats"></div>
+        </div>
+        <label class="field">
+          <span>태그 <small>쉼표로 구분</small></span>
+          <input id="sTags" type="text" placeholder="예) 무료, 한글, 상업용 가능">
+        </label>
+        <label class="field">
+          <span>메모</span>
+          <textarea id="sMemo" rows="3"></textarea>
+        </label>
+        <details class="more">
+          <summary>썸네일 이미지</summary>
+          <label class="field">
+            <span>이미지 URL <small>비워두면 파비콘을 보여줘요</small></span>
+            <input id="sThumb" type="url" placeholder="https://.../og-image.png">
+          </label>
+        </details>
+      </div>
+      <footer class="dlg-foot">
+        <button class="btn danger-text" type="button" id="sDelete" hidden>삭제</button>
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel" formnovalidate>취소</button>
+        <button class="btn primary" type="submit" id="sSave" value="save">저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 폴더 만들기/편집 -->
+  <dialog id="folderDialog" class="dlg">
+    <form method="dialog" id="folderForm" novalidate>
+      <header class="dlg-head">
+        <h2 id="folderDlgTitle">새 폴더</h2>
+        <button class="icon-btn" value="cancel" formnovalidate aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="dlg-body">
+        <label class="field">
+          <span>이름</span>
+          <input id="fName" type="text" maxlength="40" required autocomplete="off">
+        </label>
+        <label class="field">
+          <span>위치</span>
+          <select id="fParent"></select>
+        </label>
+        <p class="field-msg" id="fMsg" aria-live="polite"></p>
+      </div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel" formnovalidate>취소</button>
+        <button class="btn primary" type="submit" value="save">저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 사이트 이동 -->
+  <dialog id="moveDialog" class="dlg">
+    <form method="dialog" id="moveForm">
+      <header class="dlg-head"><h2 id="moveTitle">폴더 이동</h2></header>
+      <div class="dlg-body">
+        <label class="field"><span>옮길 폴더</span><select id="mFolder"></select></label>
+      </div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel">취소</button>
+        <button class="btn primary" value="save">이동</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 확인 -->
+  <dialog id="confirmDialog" class="dlg">
+    <form method="dialog">
+      <header class="dlg-head"><h2 id="cTitle"></h2></header>
+      <div class="dlg-body"><p id="cBody"></p></div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel">취소</button>
+        <button class="btn primary" id="cOk" value="ok">확인</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 중복 검사 결과 -->
+  <dialog id="dupeDialog" class="dlg wide">
+    <form method="dialog">
+      <header class="dlg-head">
+        <h2>중복 검사</h2>
+        <button class="icon-btn" value="cancel" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="dlg-body" id="dupeBody"></div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel">닫기</button>
+        <button class="btn primary" type="button" id="dupeAll" hidden>모두 정리</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 불러오기 -->
+  <dialog id="importDialog" class="dlg">
+    <form method="dialog">
+      <header class="dlg-head"><h2 id="iTitle">불러오기</h2></header>
+      <div class="dlg-body">
+        <p id="iSummary"></p>
+        <fieldset class="radio-list" id="iModeSet">
+          <label><input type="radio" name="imode" value="merge" checked> <b>합치기</b> <small>지금 데이터에 더해요. 중복 사이트는 건너뛰어요</small></label>
+          <label><input type="radio" name="imode" value="replace"> <b>전부 바꾸기</b> <small>지금 데이터를 지우고 이 파일로 바꿔요</small></label>
+        </fieldset>
+      </div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel">취소</button>
+        <button class="btn primary" value="ok">불러오기</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 설정 -->
+  <dialog id="settingsDialog" class="dlg wide">
+    <form method="dialog" id="settingsForm">
+      <header class="dlg-head">
+        <h2>설정</h2>
+        <button class="icon-btn" value="cancel" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="dlg-body">
+        <label class="field"><span>아카이브 이름</span><input id="setTitle" type="text" maxlength="40"></label>
+        <label class="field"><span>소개 문구 <small>첫 화면에 보여요</small></span><textarea id="setIntro" rows="2" maxlength="200"></textarea></label>
+        <label class="field">
+          <span>하위 도메인을 다른 사이트로 볼 도메인 <small>한 줄에 하나씩</small></span>
+          <textarea id="setSplit" rows="3" placeholder="예) canva.com"></textarea>
+        </label>
+        <p class="hint" id="setSplitBuiltin"></p>
+        <hr>
+        <div class="danger-zone">
+          <div>
+            <b>게시본으로 되돌리기</b>
+            <p class="hint">이 브라우저에만 있는 변경사항을 버리고 저장소의 data.json을 다시 불러와요.</p>
+          </div>
+          <button class="btn danger" type="button" id="resetBtn">되돌리기</button>
+        </div>
+      </div>
+      <footer class="dlg-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" value="cancel">취소</button>
+        <button class="btn primary" value="save">저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <input type="file" id="fileJson" accept=".json,application/json" hidden>
+  <input type="file" id="fileBookmarks" accept=".html,.htm,text/html" hidden>
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+</body>
+</html>

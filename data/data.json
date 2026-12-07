@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T00:00:00.000Z",
+  "settings": {
+    "title": "Design Archive",
+    "intro": "작업할 때 자주 여는 디자인 사이트를 폴더별로 모아둔 아카이브예요.",
+    "splitSubdomains": []
+  },
+  "folders": [
+    { "id": "f_ref", "name": "레퍼런스", "parentId": null, "order": 0 },
+    { "id": "f_ref_web", "name": "웹사이트", "parentId": "f_ref", "order": 0 },
+    { "id": "f_ref_app", "name": "앱 UI", "parentId": "f_ref", "order": 1 },
+    { "id": "f_asset", "name": "에셋", "parentId": null, "order": 1 },
+    { "id": "f_asset_font", "name": "폰트", "parentId": "f_asset", "order": 0 },
+    { "id": "f_asset_color", "name": "컬러", "parentId": "f_asset", "order": 1 },
+    { "id": "f_asset_icon", "name": "아이콘", "parentId": "f_asset", "order": 2 },
+    { "id": "f_tool", "name": "툴", "parentId": null, "order": 2 },
+    { "id": "unsorted", "name": "미분류", "parentId": null, "order": 1000000 }
+  ],
+  "sites": [
+    { "id": "s_awwwards", "url": "https://www.awwwards.com/", "title": "Awwwards", "description": "웹 디자인 어워드와 우수 사이트 갤러리", "folderId": "f_ref_web", "tags": [], "categories": ["inspiration"], "memo": "", "thumbnail": "", "createdAt": "2026-12-01T09:00:00.000Z" },
+    { "id": "s_godly", "url": "https://godly.website/", "title": "Godly", "description": "엄선한 웹 디자인 레퍼런스 갤러리", "folderId": "f_ref_web", "tags": [], "categories": ["inspiration"], "memo": "", "thumbnail": "", "createdAt": "2026-12-01T09:05:00.000Z" },
+    { "id": "s_mobbin", "url": "https://mobbin.com/", "title": "Mobbin", "description": "실제 앱 화면과 UI 패턴 레퍼런스", "folderId": "f_ref_app", "tags": [], "categories": ["ui", "inspiration"], "memo": "", "thumbnail": "", "createdAt": "2026-12-01T09:10:00.000Z" },
+    { "id": "s_gfonts", "url": "https://fonts.google.com/", "title": "Google Fonts", "description": "무료 웹 폰트 라이브러리", "folderId": "f_asset_font", "tags": ["무료"], "categories": ["font"], "memo": "", "thumbnail": "", "createdAt": "2026-12-02T10:00:00.000Z" },
+    { "id": "s_noonnu", "url": "https://noonnu.cc/", "title": "눈누", "description": "상업용 무료 한글 폰트 모음", "folderId": "f_asset_font", "tags": ["무료", "한글"], "categories": ["font"], "memo": "", "thumbnail": "", "createdAt": "2026-12-02T10:05:00.000Z" },
+    { "id": "s_coolors", "url": "https://coolors.co/", "title": "Coolors", "description": "컬러 팔레트 생성기", "folderId": "f_asset_color", "tags": [], "categories": ["color", "tool"], "memo": "", "thumbnail": "", "createdAt": "2026-12-03T11:00:00.000Z" },
+    { "id": "s_adobecolor", "url": "https://color.adobe.com/", "title": "Adobe Color", "description": "색상 휠과 배색 팔레트 도구", "folderId": "f_asset_color", "tags": [], "categories": ["color", "tool"], "memo": "fonts.adobe.com과 다른 사이트로 인식돼요", "thumbnail": "", "createdAt": "2026-12-03T11:05:00.000Z" },
+    { "id": "s_phosphor", "url": "https://phosphoricons.com/", "title": "Phosphor Icons", "description": "굵기를 고를 수 있는 오픈소스 아이콘 세트", "folderId": "f_asset_icon", "tags": ["무료"], "categories": ["icon"], "memo": "", "thumbnail": "", "createdAt": "2026-12-03T12:00:00.000Z" },
+    { "id": "s_grainy", "url": "https://grainy-gradients.vercel.app/", "title": "Grainy Gradients", "description": "SVG 노이즈로 질감 있는 그라디언트를 만드는 방법", "folderId": "f_tool", "tags": [], "categories": ["filter", "gradient"], "memo": "", "thumbnail": "", "createdAt": "2026-12-04T09:00:00.000Z" },
+    { "id": "s_spline", "url": "https://spline.design/", "title": "Spline", "description": "브라우저에서 쓰는 3D 디자인 툴", "folderId": "f_tool", "tags": [], "categories": ["3d", "tool"], "memo": "", "thumbnail": "", "createdAt": "2026-12-04T09:10:00.000Z" }
+  ]
+}
